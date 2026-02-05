@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Poemas del Alma ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd4e8 100%);
+            color: #4a1a2c;
+            line-height: 1.8;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .mariposa {
+            position: fixed;
+            font-size: 2.5em;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        @keyframes floatAlt {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(-5deg); }
+        }
+
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #d81b60 0%, #c2185b 100%);
+            border-radius: 50px;
+            padding: 15px 20px;
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.5);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 3px solid #ffb3d9;
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(216, 27, 96, 0.6);
+        }
+
+        .music-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 20px;
+        }
+
+        .music-icon:hover {
+            transform: scale(1.1);
+            background: #ffe0f0;
+        }
+
+        .music-icon:active {
+            transform: scale(0.95);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-icon {
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .volume-slider {
+            width: 80px;
+            height: 5px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(218, 112, 168, 0.3);
+            padding: 40px;
+            border: 3px solid #ffb3d9;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffe0f0 0%, #ffd4e8 100%);
+            border-radius: 15px;
+            border: 2px solid #ffb3d9;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #d81b60;
+            text-shadow: 2px 2px 4px rgba(216, 27, 96, 0.2);
+            margin-bottom: 15px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        h1::before {
+            content: "🌺 ";
+        }
+
+        h1::after {
+            content: " 🌺";
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #c2185b;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .video-section {
+            background: linear-gradient(135deg, #d81b60 0%, #c2185b 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(216, 27, 96, 0.4);
+            border: 2px solid #ffb3d9;
+        }
+
+        .video-section h2 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-section p {
+            color: #ffc0cb;
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        video {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 10px;
+            margin-top: 10px;
+            outline: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: 3px solid #ffb3d9;
+        }
+
+        .indice-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.1);
+            border-left: 5px solid #ffb3d9;
+        }
+
+        .indice-section h2 {
+            font-size: 2em;
+            color: #d81b60;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .indice-section h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffb3d9, transparent);
+        }
+
+        .indice-lista {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .indice-item {
+            background: linear-gradient(135deg, #fff5f9 0%, #ffffff 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ffe0f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .indice-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.2);
+            border-color: #ffb3d9;
+        }
+
+        .indice-numero {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: #d81b60;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.1em;
+        }
+
+        .indice-titulo {
+            color: #d81b60;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .indice-preview {
+            color: #c2185b;
+            font-size: 0.95em;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        section {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.1);
+            border-left: 5px solid #ffb3d9;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #d81b60;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffb3d9, transparent);
+        }
+
+        .poema {
+            background: linear-gradient(135deg, #fff5f9 0%, #ffffff 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 2px solid #ffe0f0;
+            box-shadow: 0 3px 10px rgba(216, 27, 96, 0.05);
+        }
+
+        .poema-titulo {
+            font-size: 1.5em;
+            color: #d81b60;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .poema-texto {
+            white-space: pre-line;
+            line-height: 2;
+            text-align: center;
+            color: #4a1a2c;
+        }
+
+        .imagen-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .imagen-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+            border: 5px solid #ffb3d9;
+        }
+
+        .imagen-descripcion {
+            margin-top: 15px;
+            font-style: italic;
+            color: #c2185b;
+            font-size: 1.1em;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #d81b60 0%, #c2185b 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(216, 27, 96, 0.4);
+            position: relative;
+        }
+
+        footer::before {
+            content: "🌸";
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 2em;
+        }
+
+        footer::after {
+            content: "🌸";
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 2em;
+        }
+
+        footer p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        footer .nombre {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .decoracion {
+            text-align: center;
+            font-size: 2em;
+            margin: 20px 0;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .music-control {
+                top: 10px;
+                right: 10px;
+                padding: 10px 15px;
+                flex-wrap: wrap;
+            }
+
+            .volume-slider {
+                width: 60px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .indice-lista {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="music-control">
+        <div class="music-icon" id="playPauseBtn" onclick="toggleMusic()">
+            ▶️
+        </div>
+        <div class="volume-control">
+            <span class="volume-icon">🔊</span>
+            <input type="range" min="0" max="100" value="70" class="volume-slider" id="volumeSlider" oninput="changeVolume(this.value)">
+        </div>
+    </div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="Mozart - Lacrimosa.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <div class="container">
+        <header>
+            <h1>Poemas del Alma </h1>
+            <p class="subtitle">Una colección de versos apasionados entre pinceladas del tiempo</p>
+            <p style="margin-top: 15px; font-size: 1.1em; color: #d81b60;">
+                "Donde el arte se encuentra con la pasión"
+            </p>
+        </header>
+
+        <div class="video-section">
+
+            <video controls>
+                <source src="grok-video-e18350a9-7ada-4264-81b9-baa553a339d0.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+        </div>
+
+        <div class="indice-section">
+            <h2>📜 Índice de Poemas 📜</h2>
+            <p style="text-align: center; color: #c2185b; margin-bottom: 20px; font-style: italic;">
+                Haz clic en cualquier poema para ir directamente a él
+            </p>
+            <div class="indice-lista">
+                <a href="#poema1" class="indice-item">
+                    <div>
+                        <span class="indice-numero">1</span>
+                        <span class="indice-titulo">"Éxtasis Dulce: El Veneno del Deseo"</span>
+                    </div>
+                    <div class="indice-preview">
+                        Lámeme y tómame, en la noche sin reglas...
+                    </div>
+                </a>
+
+                <a href="#poema2" class="indice-item">
+                    <div>
+                        <span class="indice-numero">2</span>
+                        <span class="indice-titulo">"Beso Celeste, Abrazo Terrenal"</span>
+                    </div>
+                    <div class="indice-preview">
+                        Dile sí al cielo, al azul que nos susurra...
+                    </div>
+                </a>
+
+                <a href="#poema3" class="indice-item">
+                    <div>
+                        <span class="indice-numero">3</span>
+                        <span class="indice-titulo">"Ternura Efímera"</span>
+                    </div>
+                    <div class="indice-preview">
+                        Bésame fuerte antes de irte...
+                    </div>
+                </a>
+
+                <a href="#poema4" class="indice-item">
+                    <div>
+                        <span class="indice-numero">4</span>
+                        <span class="indice-titulo">"Eterna Melancolía"</span>
+                    </div>
+                    <div class="indice-preview">
+                        Creo que te extrañaré por siempre...
+                    </div>
+                </a>
+
+                <a href="#poema5" class="indice-item">
+                    <div>
+                        <span class="indice-numero">5</span>
+                        <span class="indice-titulo">"Silencio en el Jardín del Alma"</span>
+                    </div>
+                    <div class="indice-preview">
+                        Hay cosas que quiero decirte...
+                    </div>
+                </a>
+
+                <a href="#poema6" class="indice-item">
+                    <div>
+                        <span class="indice-numero">6</span>
+                        <span class="indice-titulo">"Amarte, Una Difícil Proeza"</span>
+                    </div>
+                    <div class="indice-preview">
+                        Amarte fue muy difícil...
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <section id="poema1">
+            <div class="poema">
+                <div class="poema-titulo">"Éxtasis Dulce: El Veneno del Deseo"</div>
+                <div class="poema-texto">Lámeme y tómame, en la noche sin reglas,
+nuestros cuerpos se funden en un mar de chispas,
+mi piel es fuego, ansia, deseo que no se agota,
+en la vorágine ardiente de esta pasión que brota.
+
+Bésame en la penumbra, sin frenos, sin tregua,
+cada beso es un grito, una llama que me quema,
+explora cada rincón, mis suspiros y mi esencia,
+en el torbellino erótico de nuestra loca demencia.
+
+Mis curvas son senderos, tus manos exploradoras,
+en la danza prohibida de noches pecadoras,
+nuestros cuerpos se enredan, en el éxtasis nos sumimos,
+como el néctar y el veneno, en este abismo nos consumimos.
+
+Lámeme y tómame, en el abismo nos hundimos,
+somos el fuego y el éxtasis, los amantes malditos,
+la vitamina que alimenta esta pasión desenfrenada,
+donde el placer y el pecado son la vida anhelada.</div>
+            </div>
+
+            <div class="imagen-container">
+                <img src="love-art-2.webp" alt="Arte Barroco - Pasión">
+                <p class="imagen-descripcion">Psique reanimada por el beso del amor por Antonio Canova</p>
+            </div>
+        </section>
+
+        <div class="decoracion">🌹 ✨ 🌹</div>
+
+        <section id="poema2">
+            <div class="poema">
+                <div class="poema-titulo">"Beso Celeste, Abrazo Terrenal"</div>
+                <div class="poema-texto">Dile sí al cielo, al azul que nos susurra
+secretos de estrellas en noches calladas,
+y al silencio que abraza las almas cansadas,
+déjale tu sí a la eternidad que perdura.
+
+Dime sí a mí, al mundo que late en mi pecho,
+al universo que palpita en mis ojos,
+en la cadencia de mis versos rojos,
+en el amor que brota, en cada estrecho.
+
+Sí al río de emociones que desborda,
+al fuego que arde en esta piel que añora,
+al deseo que nos une y nos borda.
+
+Dile sí al cielo, y al abrazo que nos une,
+dime sí a mí, y al amor que nos canta,
+en la danza eterna de esta vida santa,
+en el eco profundo de lo que uno siente.</div>
+            </div>
+
+            <div class="imagen-container">
+                <img src="Romeo-y-Julieta-de-Frank-Dicksee.webp" alt="Descripción">
+                <p class="imagen-descripcion">Romeo y Julieta de Frank Dicksee</p>
+            </div>
+        </section>
+
+        <div class="decoracion">💕 ✨ 💕</div>
+
+        <section id="poema3">
+            <div class="poema">
+                <div class="poema-titulo">"Ternura Efímera"</div>
+                <div class="poema-texto">Bésame fuerte antes de irte,
+en el abrazo que nos consume,
+en el adiós que la piel asume,
+en el destino que se desviste.
+
+Solo quería que supieras,
+en el silencio de esta despedida,
+que en mi alma tu luz no se esconde,
+que en mis versos, eres la vida.
+
+Eres el mejor, cariño,
+en la brevedad de este momento,
+en el susurro de nuestro encuentro,
+en el infinito de nuestro destino.
+
+Bésame fuerte antes de irte,
+en la eternidad de este instante,
+en el amor que late vibrante,
+en la promesa de volver a verte.</div>
+            </div>
+
+             <div class="imagen-container">
+                <img src="the-lovers-2.webp" alt="Descripción">
+                <p class="imagen-descripcion">The lovers de Rene Magritte</p>
+            </div> 
+
+        </section>
+
+        <div class="decoracion">🌹 ✨ 🌹</div>
+
+        <section id="poema4">
+            <div class="poema">
+                <div class="poema-titulo">"Eterna Melancolía"</div>
+                <div class="poema-texto">Creo que te extrañaré por siempre,
+como las estrellas añoran al sol ausente,
+un vacío en el cielo de mi existencia,
+una sombra que nunca se retira, persistente.
+
+En la penumbra, el tiempo se desvanece,
+y la distancia se convierte en un abismo,
+pero en mi corazón, sigues presente,
+un eco que resuena, un amor sin cinismo.
+
+Más tarde, en la quietud de la noche,
+cuando la oscuridad abraza mi alma,
+tu recuerdo me envuelve con su derroche,
+y en mi mente, sigues siendo la calma.
+
+Así, mientras la vida avanza sin medida,
+tu imagen perdura en mi memoria querida,
+como un suspiro en esta eterna despedida.</div>
+            </div>
+
+             <div class="imagen-container">
+                <img src="Taylor-Swift-The-Fate-of-Ophelia-3-1024x576.webp" alt="Descripción">
+                <p class="imagen-descripcion">Ofelia de John Everett Millais</p>
+            </div> 
+        </section>
+
+        <div class="decoracion">💕 ✨ 💕</div>
+
+        <section id="poema5">
+            <div class="poema">
+                <div class="poema-titulo">"Silencio en el Jardín del Alma"</div>
+                <div class="poema-texto">Hay cosas que quiero decirte,
+palabras que se ahogan en el silencio,
+enredadas en la madeja de mi mente,
+susurrando un amor en frágil desprendimiento.
+
+Te dejo vivir en la luz del día,
+en el manto de estrellas que te arropa,
+en el suave rumor de la melancolía,
+donde la esperanza y la sombra se entrecruzan.
+
+No quiero ser la sombra que te agobia,
+ni la tormenta que oscurece tu cielo,
+prefiero ser la brisa que acaricia tu piel,
+el eco lejano de un recuerdo, un destello.
+
+En el jardín del alma, guardo mis palabras,
+como rosas que aguardan su momento,
+un secreto que late en las madrugadas,
+un susurro eterno en el viento.</div>
+            </div>
+
+            <div class="imagen-container">
+                <img src="painting-on-ceiling-of-the-sistine-chapel.webp" alt="Descripción">
+                <p class="imagen-descripcion">La creación de Adán de Miguel Angel</p>
+            </div> 
+        </section>
+
+        <div class="decoracion">🌹 ✨ 🌹</div>
+
+        <section id="poema6">
+            <div class="poema">
+                <div class="poema-titulo">"Amarte, Una Difícil Proeza"</div>
+                <div class="poema-texto">Amarte fue muy difícil,
+como un viento que sopla en contra,
+como un laberinto sin salida,
+como una sombra que se enclaustra.
+
+En tu presencia, la tormenta,
+en tu ausencia, la agonía,
+un amor que me quemaba lento,
+una batalla en la noche fría.
+
+Fue un desafío a la cordura,
+una búsqueda en un mar de espinas,
+cada beso, una llaga sin cura,
+cada caricia, un sueño que termina.
+
+Tu amor, un nudo en mi garganta,
+un susurro que me arrastraba,
+en cada paso, una lenta danza,
+en cada verso, una historia truncada.
+
+Amarte fue una oscura senda,
+un camino sin luz ni guía,
+una herida que aún se encomienda,
+un amor que en la piel aún palpita.
+
+En la distancia, una triste certeza,
+amarte fue una difícil proeza,
+un dolor que persiste y no cesa.</div>
+            </div>
+
+            <div class="imagen-container">
+                <img src="bernini-the-rape-of-proserpina-1.webp" alt="Descripción">
+                <p class="imagen-descripcion">El rapto de Proserpina de Gian Lorenzo Bernini</p>
+            </div> 
+        </section>
+
+        <footer>
+            <p class="nombre">✨ Perla Esmeralda Cerpa Rodríguez ✨</p>
+            <p>Desarrollo de Aplicaciones Web en la Nube y Móviles</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">© 2025 - Practica 2</p>
+        </footer>
+    </div>
+
+    <script>
+        function crearMariposas() {
+            const numMariposas = 15;
+            for (let i = 0; i < numMariposas; i++) {
+                const mariposa = document.createElement('div');
+                mariposa.className = 'mariposa';
+                mariposa.textContent = '🦋';
+                const lado = Math.random() > 0.5 ? 'left' : 'right';
+                const posicionVertical = Math.random() * 100;
+                const posicionHorizontal = Math.random() * 15;
+                mariposa.style[lado] = posicionHorizontal + '%';
+                mariposa.style.top = posicionVertical + '%';
+                const tamano = 1.5 + Math.random() * 1.5;
+                mariposa.style.fontSize = tamano + 'em';
+                const animacion = Math.random() > 0.5 ? 'float' : 'floatAlt';
+                const duracion = 5 + Math.random() * 5;
+                const delay = Math.random() * 3;
+                mariposa.style.animation = `${animacion} ${duracion}s ease-in-out infinite`;
+                mariposa.style.animationDelay = delay + 's';
+                document.body.appendChild(mariposa);
+            }
+        }
+        window.addEventListener('load', crearMariposas);
+        const audio = document.getElementById('backgroundMusic');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        audio.volume = 0.7;
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                playPauseBtn.textContent = '⏸️';
+            } else {
+                audio.pause();
+                playPauseBtn.textContent = '▶️';
+            }
+        }
+        function changeVolume(value) {
+            audio.volume = value / 100;
+        }
+    </script>
+</body>
+</html>
